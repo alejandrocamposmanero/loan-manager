@@ -1,0 +1,11 @@
+spring:
+
+  application:
+    name: loan-manager
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
