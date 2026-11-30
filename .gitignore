@@ -1,0 +1,306 @@
+# =============================================================
+# Loan Manager - .gitignore
+# Backend: Java / Spring Boot / Maven / PostgreSQL
+# Frontend: React + TypeScript (Node, Vite/CRA/Next)
+# Infra: Docker / Docker Compose / Kubernetes / Helm
+# IDE/OS: VS Code, IntelliJ, Eclipse, Windows, macOS, Linux
+# =============================================================
+
+# ==================== BACKEND (JAVA) ====================
+
+# ---------- Maven ----------
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+# ---------- Gradle (por si se migra) ----------
+.gradle/
+
+# ---------- Compilados y empaquetados ----------
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+
+# Mantener el wrapper de Maven (mvnw)
+!.mvn/wrapper/maven-wrapper.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# ---------- Configuración sensible de Spring ----------
+application-local.yml
+application-local.yaml
+application-local.properties
+application-dev.yml
+application-dev.properties
+application-secret*.yml
+application-secret*.properties
+application-prod.yml
+application-prod.properties
+
+# ---------- Tests y cobertura (Java) ----------
+*.exec
+jacoco*.exec
+surefire-reports/
+failsafe-reports/
+test-output/
+
+# ---------- Documentación generada ----------
+javadoc/
+apidocs/
+
+# ==================== FRONTEND (REACT + TYPESCRIPT) ====================
+
+# ---------- Dependencias ----------
+node_modules/
+.pnp
+.pnp.js
+.pnpm-store/
+.npm/
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# ---------- Build y caché de bundlers ----------
+frontend/dist/
+frontend/build/
+**/dist-ssr/
+.vite/
+.next/
+.nuxt/
+.turbo/
+.parcel-cache/
+.cache/
+.angular/
+.eslintcache
+.stylelintcache
+.swc/
+storybook-static/
+*.tsbuildinfo
+vite.config.ts.timestamp-*
+vite.config.js.timestamp-*
+next-env.d.ts
+
+# ---------- Tests del frontend ----------
+coverage/
+.nyc_output/
+playwright-report/
+playwright/.cache/
+test-results/
+cypress/videos/
+cypress/screenshots/
+
+# ---------- Logs de gestores de paquetes ----------
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ---------- Despliegues de frontend ----------
+.vercel/
+.netlify/
+
+# ==================== SECRETOS Y ENTORNO ====================
+
+.env
+.env.*
+!.env.example
+!.env.template
+*.env
+.env.local
+.env.*.local
+secrets/
+*.secret
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+credentials.json
+service-account*.json
+
+# ==================== DOCKER ====================
+
+# Overrides locales de Compose (el docker-compose.yml base SÍ se sube)
+docker-compose.override.yml
+docker-compose.override.yaml
+compose.override.yml
+compose.override.yaml
+docker-compose.local.yml
+docker-compose.local.yaml
+
+# Volúmenes y datos montados en local
+.docker/
+docker-data/
+volumes/
+pgdata/
+postgres-data/
+db-data/
+
+# Imágenes exportadas
+*.tar
+*.tar.gz
+*.tgz
+
+# Nota: Dockerfile y .dockerignore deben subirse al repositorio.
+
+# ==================== KUBERNETES / HELM / KUSTOMIZE ====================
+
+# Credenciales de acceso al clúster
+.kube/
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+*-kubeconfig.yaml
+*-kubeconfig.yml
+
+# Secrets de Kubernetes con valores reales
+# (subir solo versiones de ejemplo o SealedSecrets/ExternalSecrets)
+secret.yaml
+secret.yml
+secrets.yaml
+secrets.yml
+*-secret.yaml
+*-secret.yml
+*.secret.yaml
+*.secret.yml
+*-secrets.yaml
+*-secrets.yml
+!*.example.yaml
+!*.example.yml
+!*-example.yaml
+!*-example.yml
+!*sealed*.yaml
+!*sealed*.yml
+
+# Helm
+charts/*.tgz
+**/charts/*.tgz
+.helm/
+values-local.yaml
+values-local.yml
+values-secret*.yaml
+values-secret*.yml
+values-dev-local.yaml
+helm-secrets/
+
+# Kustomize / manifiestos generados
+**/overlays/local/
+.kustomize/
+rendered/
+generated-manifests/
+
+# Herramientas de desarrollo sobre Kubernetes
+.skaffold/
+.tilt-cache/
+tilt_modules/
+.devspace/
+.telepresence/
+
+# Terraform / IaC (por si se despliega la infraestructura con código)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# ==================== LOGS Y BASE DE DATOS LOCAL ====================
+
+*.log
+logs/
+log/
+spring.log
+*.sql.bak
+*.dump
+*.backup
+*.sqlite
+*.sqlite3
+*.db
+*.mv.db
+*.trace.db
+*.h2.db
+
+# ==================== IDEs ====================
+
+# ---------- VS Code ----------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.classpath
+.project
+.settings/
+.factorypath
+bin/
+
+# ---------- IntelliJ IDEA ----------
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ---------- Eclipse / STS ----------
+.apt_generated
+.springBeans
+.sts4-cache/
+.recommenders/
+.metadata/
+
+# ---------- NetBeans ----------
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# ---------- Temporales de editores ----------
+tmp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# ==================== SISTEMA OPERATIVO ====================
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+.directory
+.Trash-*
+.nfs*
+
+# ==================== VARIOS ====================
+
+.restart.trigger
+*postman_environment.json
+*insomnia*.json
