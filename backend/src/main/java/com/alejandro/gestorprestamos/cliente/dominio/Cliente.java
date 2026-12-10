@@ -1,5 +1,6 @@
 package com.alejandro.gestorprestamos.cliente.dominio;
 
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.util.UUID;
@@ -10,7 +11,8 @@ public class Cliente {
     private String nombre;
     private String primerApellido;
     private String segundoApellido;
-    private String tipoDocumento;
+    private LocalDate fechaNacimiento;
+    private TipoDocumento tipoDocumento;
     private String numeroDocumento;
     private String email;
     private String telefono;
@@ -27,27 +29,30 @@ public class Cliente {
 
     }
 
-    public Cliente(String nombre, String primerApellido, String tipoDocumento, String numeroDocumento, String email) {
+    public Cliente(String nombre, String primerApellido, LocalDate fechaNacimiento, TipoDocumento tipoDocumento, String numeroDocumento, String email) {
         this();
         this.nombre = nombre;
         this.primerApellido = primerApellido;
+        this.fechaNacimiento = fechaNacimiento;
         this.tipoDocumento = tipoDocumento;
         this.numeroDocumento = numeroDocumento;
         this.email = email;
     }
     
-    public Cliente(String nombre, String primerApellido, String segundoApellido, String tipoDocumento, String numeroDocumento, String email, String telefono) {
-        this(nombre, primerApellido, tipoDocumento, numeroDocumento, email);
+    @SuppressWarnings("java:S107")
+    public Cliente(String nombre, String primerApellido, String segundoApellido, LocalDate fechaNacimiento, TipoDocumento tipoDocumento, String numeroDocumento, String email, String telefono) {
+        this(nombre, primerApellido, fechaNacimiento, tipoDocumento, numeroDocumento, email);
         this.segundoApellido = segundoApellido;
         this.telefono = telefono;
     }
 
     @SuppressWarnings("java:S107")
-    private Cliente(UUID id, String nombre, String primerApellido, String segundoApellido, String tipoDocumento, String numeroDocumento, String email, String telefono, EstadoCliente estado, OffsetDateTime fechaCreacion, OffsetDateTime fechaActualizacion, Long version) {
+    private Cliente(UUID id, String nombre, String primerApellido, String segundoApellido, LocalDate fechaNacimiento, TipoDocumento tipoDocumento, String numeroDocumento, String email, String telefono, EstadoCliente estado, OffsetDateTime fechaCreacion, OffsetDateTime fechaActualizacion, Long version) {
         this.id = id;
         this.nombre = nombre;
         this.primerApellido = primerApellido;
         this.segundoApellido = segundoApellido;
+        this.fechaNacimiento = fechaNacimiento;
         this.tipoDocumento = tipoDocumento;
         this.numeroDocumento = numeroDocumento;
         this.email = email;
@@ -59,8 +64,21 @@ public class Cliente {
     }
 
     @SuppressWarnings("java:S107")
-    public static Cliente reconstruir(UUID id, String nombre, String primerApellido, String segundoApellido, String tipoDocumento, String numeroDocumento, String email, String telefono, EstadoCliente estado, OffsetDateTime fechaCreacion, OffsetDateTime fechaActualizacion, Long version) {
-        return new Cliente(id, nombre, primerApellido, segundoApellido, tipoDocumento, numeroDocumento, email, telefono, estado, fechaCreacion, fechaActualizacion, version);
+    public static Cliente reconstruir(UUID id, String nombre, String primerApellido, String segundoApellido, LocalDate fechaNacimiento, TipoDocumento tipoDocumento, String numeroDocumento, String email, String telefono, EstadoCliente estado, OffsetDateTime fechaCreacion, OffsetDateTime fechaActualizacion, Long version) {
+        return new Cliente(
+            id, 
+            nombre, 
+            primerApellido, 
+            segundoApellido, 
+            fechaNacimiento, 
+            tipoDocumento, 
+            numeroDocumento, 
+            email, 
+            telefono, 
+            estado, 
+            fechaCreacion, 
+            fechaActualizacion, 
+            version);
     }
 
     public void darDeAlta(){
@@ -85,9 +103,15 @@ public class Cliente {
         this.fechaActualizacion = OffsetDateTime.now(ZoneId.of("Europe/Madrid"));
     }
 
-    public void modificarDatos(String nombre, String primerApellido, String segundoApellido, String telefono, String email) {
+    public void modificarDatos(String nombre, String primerApellido, String segundoApellido, String email, String telefono) {
+        if(segundoApellido == null)
+            segundoApellido = this.segundoApellido;
+        
+        if(telefono == null)
+            telefono = this.telefono;
+
         modificarNombreYApellidos(nombre, primerApellido, segundoApellido);
-        modificarDatosContacto(telefono, email);
+        modificarDatosContacto(email, telefono);
         actualizarFecha();
     }
 
@@ -98,13 +122,13 @@ public class Cliente {
         actualizarFecha();
     }
 
-    public void modificarDatosContacto(String telefono, String email) {
+    public void modificarDatosContacto(String email, String telefono) {
         this.telefono = telefono;
         this.email = email;
         actualizarFecha();
     }
 
-    public void modificarDocumentacion(String tipoDocumento, String numeroDocumento) {
+    public void modificarDocumentacion(TipoDocumento tipoDocumento, String numeroDocumento) {
         this.tipoDocumento = tipoDocumento;
         this.numeroDocumento = numeroDocumento;
     }
@@ -125,7 +149,11 @@ public class Cliente {
         return segundoApellido;
     }
 
-    public String getTipoDocumento() {
+    public LocalDate getFechaNacimiento() {
+        return fechaNacimiento;
+    }
+
+    public TipoDocumento getTipoDocumento() {
         return tipoDocumento;
     }
 

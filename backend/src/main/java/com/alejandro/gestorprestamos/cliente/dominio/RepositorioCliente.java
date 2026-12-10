@@ -13,6 +13,8 @@ public interface RepositorioCliente {
 
     boolean existeNumeroDocumento(String numeroDocumento);
 
+    boolean existeNumeroYTipoDocumento(TipoDocumento tipoDocumento, String numeroDocumento);
+
     Optional<Cliente> buscarPorId(UUID id);
 
     List<Cliente> listar();

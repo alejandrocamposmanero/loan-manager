@@ -1,18 +1,22 @@
 package com.alejandro.gestorprestamos.cliente.aplicacion;
 
-import java.util.NoSuchElementException;
 import java.util.UUID;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.alejandro.gestorprestamos.cliente.dominio.Cliente;
 import com.alejandro.gestorprestamos.cliente.dominio.RepositorioCliente;
+import com.alejandro.gestorprestamos.cliente.dominio.excepcion.ClienteNoEncontradoExcepcion;
 
 @Service 
 public class DarDeBajaClienteCasoUso {
 
     private final RepositorioCliente repositorioCliente;
+
+    private static final Logger log = LoggerFactory.getLogger(DarDeBajaClienteCasoUso.class);
 
     public DarDeBajaClienteCasoUso(RepositorioCliente repositorioCliente) {
         this.repositorioCliente = repositorioCliente;
@@ -20,8 +24,15 @@ public class DarDeBajaClienteCasoUso {
 
     @Transactional 
     public Cliente ejecutar(UUID id) {
-        Cliente cliente = repositorioCliente.buscarPorId(id).orElseThrow(() -> new NoSuchElementException("Cliente no encontrado"));
+        log.debug("Iniciando desactivación de cliente. clienteId={}", id);
+        if (repositorioCliente.buscarPorId(id).isEmpty()) {
+            log.warn("Desctivación del cliente rechazada. clienteId={} motivo=CLIENTE_NO_EXISTE", id);
+            throw new ClienteNoEncontradoExcepcion("No existe un cliente con ese identificador");
+        }
+        Cliente cliente = repositorioCliente.buscarPorId(id).get();
         cliente.darDeBaja();
-        return repositorioCliente.guardar(cliente);
+        Cliente clienteGuardado = repositorioCliente.guardar(cliente);
+        log.info("Desactivación de cliente completada correctamente. clienteId={}", id);
+        return clienteGuardado;
     }
 }

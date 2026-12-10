@@ -1,7 +1,11 @@
 spring:
-
   datasource:
     url: jdbc:postgresql://localhost:5432/loanmanager
     username: loanmanageradmin
     password: loanmanagerpassword
 
+logging:
+  level:
+    "[com.alejandro.gestorprestamos]": DEBUG
+  file:
+    name: logs/loanmanager.log
