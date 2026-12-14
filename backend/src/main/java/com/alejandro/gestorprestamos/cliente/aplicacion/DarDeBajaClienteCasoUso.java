@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.alejandro.gestorprestamos.cliente.dominio.Cliente;
 import com.alejandro.gestorprestamos.cliente.dominio.RepositorioCliente;
 import com.alejandro.gestorprestamos.cliente.dominio.excepcion.ClienteNoEncontradoExcepcion;
+import com.alejandro.gestorprestamos.cliente.dominio.excepcion.EstadoNoPermitidoExcepcion;
 
 @Service 
 public class DarDeBajaClienteCasoUso {
@@ -30,6 +31,10 @@ public class DarDeBajaClienteCasoUso {
             throw new ClienteNoEncontradoExcepcion("No existe un cliente con ese identificador");
         }
         Cliente cliente = repositorioCliente.buscarPorId(id).get();
+        if (!cliente.estaActivo()) {
+            log.warn("Desactivación del cliente rechazada. clienteId={} motivo=CLIENTE_YA_INACTIVO", id);
+            throw new EstadoNoPermitidoExcepcion("El cliente ya está inactivo, no se puede volver a desactivar");
+        }
         cliente.darDeBaja();
         Cliente clienteGuardado = repositorioCliente.guardar(cliente);
         log.info("Desactivación de cliente completada correctamente. clienteId={}", id);

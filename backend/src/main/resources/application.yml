@@ -13,7 +13,7 @@ spring:
 logging:
   level:
     root: INFO
-    "[com.alejandro.gestorprestamos]": DEBUG
+    "[com.alejandro.gestorprestamos]": INFO
     "[org.springframework]": WARN
     "[org.hibernate]": WARN
 

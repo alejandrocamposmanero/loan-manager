@@ -2,7 +2,6 @@ package com.alejandro.gestorprestamos.cliente.dominio;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
-import java.time.ZoneId;
 import java.util.UUID;
 
 public class Cliente {
@@ -17,15 +16,13 @@ public class Cliente {
     private String email;
     private String telefono;
     private EstadoCliente estado;
-    private final OffsetDateTime fechaCreacion;
+    private OffsetDateTime fechaCreacion;
     private OffsetDateTime fechaActualizacion;
     private Long version;
 
     private Cliente () {
         this.id = UUID.randomUUID();
-        this.fechaCreacion = OffsetDateTime.now(ZoneId.of("Europe/Madrid"));
         this.estado = EstadoCliente.ACTIVO;
-        actualizarFecha();
 
     }
 
@@ -85,22 +82,16 @@ public class Cliente {
         if (this.estado == EstadoCliente.ACTIVO) 
             throw new IllegalStateException("No se puede dar de alta a un cliente que ya está dado de alta");
         this.estado = EstadoCliente.ACTIVO;
-        actualizarFecha();
     }
 
     public void darDeBaja() {
         if (this.estado == EstadoCliente.INACTIVO)
             throw new IllegalStateException("El cliente ya ha sido dado de baja");
         this.estado = EstadoCliente.INACTIVO;
-        actualizarFecha();
     }
 
     public boolean estaActivo() {
         return this.estado == EstadoCliente.ACTIVO;
-    }
-
-    private void actualizarFecha() {
-        this.fechaActualizacion = OffsetDateTime.now(ZoneId.of("Europe/Madrid"));
     }
 
     public void modificarDatos(String nombre, String primerApellido, String segundoApellido, String email, String telefono) {
@@ -112,20 +103,17 @@ public class Cliente {
 
         modificarNombreYApellidos(nombre, primerApellido, segundoApellido);
         modificarDatosContacto(email, telefono);
-        actualizarFecha();
     }
 
     public void modificarNombreYApellidos(String nombre, String primerApellido, String segundoApellido) {
         this.nombre = nombre;
         this.primerApellido = primerApellido;
         this.segundoApellido = segundoApellido;
-        actualizarFecha();
     }
 
     public void modificarDatosContacto(String email, String telefono) {
         this.telefono = telefono;
         this.email = email;
-        actualizarFecha();
     }
 
     public void modificarDocumentacion(TipoDocumento tipoDocumento, String numeroDocumento) {

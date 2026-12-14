@@ -2,6 +2,7 @@ package com.alejandro.gestorprestamos.cliente.api;
 
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -15,13 +16,19 @@ import com.alejandro.gestorprestamos.cliente.aplicacion.CrearClienteComando;
 import com.alejandro.gestorprestamos.cliente.aplicacion.DarDeAltaClienteCasoUso;
 import com.alejandro.gestorprestamos.cliente.aplicacion.DarDeBajaClienteCasoUso;
 import com.alejandro.gestorprestamos.cliente.dominio.Cliente;
+import com.alejandro.gestorprestamos.cliente.dominio.EstadoCliente;
+import com.alejandro.gestorprestamos.cliente.dominio.FiltroCliente;
 
 import jakarta.validation.Valid;
 
 import java.net.URI;
-import java.util.List;
 import java.util.UUID;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.data.web.PagedModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -81,9 +88,15 @@ public class ControladorCliente {
      */
 
     @GetMapping
-    public ResponseEntity<List<RespuestaCliente>> listar() {
-        List<RespuestaCliente> clientes = consultarClientesCasoUso.listar().stream().map(mapper::aRespuesta).toList();
-        return ResponseEntity.ok(clientes);
+    public ResponseEntity<PagedModel<RespuestaCliente>> listar(
+        @RequestParam(required = false) String numeroDocumento, 
+        @RequestParam(required = false) String nombre,
+        @RequestParam(required = false) EstadoCliente estado,
+        @PageableDefault(size = 20, sort = "nombre", direction = Sort.Direction.ASC) Pageable pageable
+    ) {
+        FiltroCliente filtros = new FiltroCliente(nombre, estado, numeroDocumento);
+        Page<RespuestaCliente> clientes = consultarClientesCasoUso.listar(filtros, pageable).map(mapper::aRespuesta);
+        return ResponseEntity.ok(new PagedModel<>(clientes));
     }
 
     @GetMapping("/{id}")

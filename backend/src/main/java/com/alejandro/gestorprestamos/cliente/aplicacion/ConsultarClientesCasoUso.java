@@ -1,14 +1,16 @@
 package com.alejandro.gestorprestamos.cliente.aplicacion;
 
-import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.UUID;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.alejandro.gestorprestamos.cliente.dominio.Cliente;
+import com.alejandro.gestorprestamos.cliente.dominio.FiltroCliente;
 import com.alejandro.gestorprestamos.cliente.dominio.RepositorioCliente;
+import com.alejandro.gestorprestamos.cliente.dominio.excepcion.ClienteNoEncontradoExcepcion;
 
 @Service 
 public class ConsultarClientesCasoUso {
@@ -20,12 +22,12 @@ public class ConsultarClientesCasoUso {
     }
 
     @Transactional(readOnly = true)
-    public List<Cliente> listar() { 
-        return repositorioCliente.listar();
+    public Page<Cliente> listar(FiltroCliente filtros, Pageable pageable) { 
+        return repositorioCliente.listar(filtros, pageable);
     }
 
     @Transactional(readOnly = true)
     public Cliente buscarPorId(UUID id) {
-        return repositorioCliente.buscarPorId(id).orElseThrow(() -> new NoSuchElementException("Cliente no encontrado"));
+        return repositorioCliente.buscarPorId(id).orElseThrow(() -> new ClienteNoEncontradoExcepcion("Cliente no encontrado"));
     }
 }

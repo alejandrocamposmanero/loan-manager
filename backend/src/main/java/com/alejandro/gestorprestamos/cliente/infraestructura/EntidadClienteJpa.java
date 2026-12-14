@@ -2,6 +2,7 @@ package com.alejandro.gestorprestamos.cliente.infraestructura;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.UUID;
 
 import com.alejandro.gestorprestamos.cliente.dominio.EstadoCliente;
@@ -11,6 +12,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 
@@ -60,6 +63,18 @@ public class EntidadClienteJpa {
         this.fechaCreacion = fechaCreacion;
         this.fechaActualizacion = fechaActualizacion;
         this.version = version;
+    }
+
+    @PrePersist
+    public void antesDeCrear() {
+        OffsetDateTime ahora = OffsetDateTime.now(ZoneOffset.UTC);
+        this.fechaCreacion = ahora;
+        this.fechaActualizacion = ahora;
+    }
+
+    @PreUpdate
+    public void antesDeActualizar() {
+        this.fechaActualizacion = OffsetDateTime.now(ZoneOffset.UTC);
     }
 
     public UUID getId() {

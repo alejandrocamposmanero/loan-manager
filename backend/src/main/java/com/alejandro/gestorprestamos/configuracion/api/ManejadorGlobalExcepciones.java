@@ -10,12 +10,14 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.alejandro.gestorprestamos.cliente.dominio.excepcion.ClienteNoEncontradoExcepcion;
 import com.alejandro.gestorprestamos.cliente.dominio.excepcion.DocumentoClienteDuplicadoExcepcion;
+import com.alejandro.gestorprestamos.cliente.dominio.excepcion.EstadoNoPermitidoExcepcion;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -44,15 +46,28 @@ public class ManejadorGlobalExcepciones {
         );
     }
 
+    @ExceptionHandler(EstadoNoPermitidoExcepcion.class)
+    public ResponseEntity<ErrorApi> estadoNoPermitido(EstadoNoPermitidoExcepcion ex, HttpServletRequest request) {
+        return crearError(
+            HttpStatus.CONFLICT,
+            "ESTADO_NO_VALIDO",
+            ex.getMessage(),
+            request
+        );
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorApi> manejarArgumentoNoValido(MethodArgumentNotValidException ex, HttpServletRequest request) {
+    public ResponseEntity<ErrorApi> manejarValidacion(MethodArgumentNotValidException ex, HttpServletRequest request) {
         List<String> detalles = ex.getBindingResult().getFieldErrors().stream()
             .map(error -> error.getField() + ": " + error.getDefaultMessage()).toList();
-        log.warn("Validación de datos rechazada. campos={}", detalles);
-        return crearError(
+        @SuppressWarnings("null")
+        List<String> campos = ex.getBindingResult().getFieldErrors().stream()
+            .map(FieldError::getField).toList();
+        log.debug("Peticion rechazada. motivo=ERROR_VALIDACION campos={}", campos);
+            return crearError(
             HttpStatus.BAD_REQUEST,
-            "ARGUMENTO_NO_VALIDO",
-            "Error de validación",
+            "ERROR_VALIDACION",
+            "Los datos de la petición no cumplen las validaciones requeridas",
             request, 
             detalles
         );

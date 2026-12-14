@@ -1,12 +1,15 @@
 package com.alejandro.gestorprestamos.cliente.infraestructura;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 
 import com.alejandro.gestorprestamos.cliente.dominio.Cliente;
+import com.alejandro.gestorprestamos.cliente.dominio.FiltroCliente;
 import com.alejandro.gestorprestamos.cliente.dominio.RepositorioCliente;
 import com.alejandro.gestorprestamos.cliente.dominio.TipoDocumento;
 
@@ -57,7 +60,11 @@ public class AdaptadorRepositorioCliente implements RepositorioCliente {
     }
 
     @Override
-    public List<Cliente> listar() {
-        return jpa.findAll().stream().map(mapper::aDominio).toList();
+    public Page<Cliente> listar(FiltroCliente filtros, Pageable pageable) {
+        Specification<EntidadClienteJpa> spec = Specification
+            .where(EspecificacionesCliente.nombre(filtros.nombre()))
+            .and(EspecificacionesCliente.estado(filtros.estado()))
+            .and(EspecificacionesCliente.numeroDocumento(filtros.numeroDocumento()));
+        return jpa.findAll(spec, pageable).map(mapper::aDominio);
     }
 }
